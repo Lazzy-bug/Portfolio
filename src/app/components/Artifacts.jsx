@@ -20,7 +20,7 @@ function Toggle({ label, defaultOn = false }) {
       <button
         onClick={() => setOn((v) => !v)}
         className={`relative w-10 h-5 rounded-full transition-colors duration-300 ${
-          on ? "bg-teal-600" : "bg-gray-200"
+          on ? "bg-[#c4463c]" : "bg-gray-200"
         }`}
         aria-label={label}
       >
@@ -43,15 +43,15 @@ function FloatInput({ label, type = "text", icon }) {
     <div className="relative">
       <div
         className={`flex items-center gap-3 px-4 py-3 bg-white border transition-all duration-200 ${
-          focused ? "border-teal-600 shadow-[0_0_0_3px_rgba(13,148,136,0.12)]" : "border-gray-200"
+          focused ? "border-[#c4463c] shadow-[0_0_0_3px_rgba(224,100,90,0.18)]" : "border-gray-200"
         }`}
         style={{ borderRadius: "2px" }}
       >
-        <span className={`transition-colors ${focused ? "text-teal-600" : "text-gray-400"}`}>{icon}</span>
+        <span className={`transition-colors ${focused ? "text-[#c4463c]" : "text-gray-400"}`}>{icon}</span>
         <div className="relative flex-1">
           <label
             className={`absolute transition-all duration-200 pointer-events-none font-['Inter'] text-gray-400 ${
-              active ? "-top-2.5 text-[0.65rem] text-teal-600" : "top-0 text-[0.82rem]"
+              active ? "-top-2.5 text-[0.65rem] text-[#c4463c]" : "top-0 text-[0.82rem]"
             }`}
           >
             {label}
@@ -74,14 +74,14 @@ function FloatInput({ label, type = "text", icon }) {
 // Chip / Badge
 function Chip({ label, color, dot }) {
   const styles = {
-    teal: "bg-teal-50 text-teal-700 border-teal-200",
+    teal: "bg-[#fbeceb] text-[#c4463c] border-[#f1c4bf]",
     coral: "bg-red-50 text-red-500 border-red-200",
     pink: "bg-pink-50 text-pink-600 border-pink-200",
     gold: "bg-yellow-50 text-yellow-700 border-yellow-200",
     gray: "bg-gray-50 text-gray-600 border-gray-200",
   };
   const dots = {
-    teal: "bg-teal-500",
+    teal: "bg-[#e0645a]",
     coral: "bg-red-400",
     pink: "bg-pink-400",
     gold: "bg-yellow-400",
@@ -115,40 +115,13 @@ function StarRating({ value }) {
 
 export function Artifacts() {
   return (
-    <section id="artifacts" className="py-28 px-6 bg-[#f8f8f9] relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[300px] opacity-20 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse, #ccfbf1 0%, transparent 70%)" }}
-      />
-
+    <section id="artifacts" className="artifacts py-28 px-6 relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        {/* Section header */}
-        <div className="text-center mb-20">
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="font-['Inter'] text-xs uppercase tracking-[0.35em] text-teal-700 mb-4 inline-flex items-center gap-3"
-          >
-            <span className="w-6 h-px bg-teal-700" />
-            Design System
-            <span className="w-6 h-px bg-teal-700" />
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="font-['Playfair_Display'] text-gray-900 mt-3 mb-4"
-            style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700 }}
-          >
-            The Artifacts
-          </motion.h2>
-          <div className="w-16 h-[3px] mx-auto" style={{ background: "linear-gradient(90deg, #fde68a, #fbbf24)" }} />
-          <p className="font-['Inter'] text-gray-500 max-w-md mx-auto mt-5" style={{ fontSize: "0.9rem", lineHeight: 1.8 }}>
-            A curated mini-design-system showcasing tactile UI components with Material-depth elevation.
-          </p>
-        </div>
+        <header className="head reveal">
+          <span className="eyebrow">05 — Design system</span>
+          <h2>The artifacts</h2>
+          <p className="muted">A curated mini design system showcasing tactile UI components with Material-depth elevation.</p>
+        </header>
 
         {/* Masonry-style card grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -204,7 +177,7 @@ export function Artifacts() {
               <FloatInput label="Email address" type="email" icon={<Bell size={15} />} />
             </div>
             <button
-              className="mt-5 w-full py-2.5 bg-teal-700 text-white font-['Inter'] text-xs uppercase tracking-[0.15em] hover:bg-teal-800 transition-colors"
+              className="mt-5 w-full py-2.5 bg-[#c4463c] text-white font-['Inter'] text-xs uppercase tracking-[0.15em] hover:bg-[#a93a31] transition-colors"
               style={{ borderRadius: "2px" }}
             >
               Submit
@@ -230,7 +203,7 @@ export function Artifacts() {
             <div className="space-y-3">
               <p className="font-['Playfair_Display'] text-gray-900 border-b border-gray-50 pb-3" style={{ fontSize: "2rem", fontWeight: 700, lineHeight: 1 }}>Display</p>
               <p className="font-['Playfair_Display'] text-gray-800 border-b border-gray-50 pb-3" style={{ fontSize: "1.4rem", fontWeight: 600, lineHeight: 1.1 }}>Heading</p>
-              <p className="font-['Playfair_Display'] italic text-teal-700 border-b border-gray-50 pb-3" style={{ fontSize: "1.1rem", fontWeight: 500 }}>Subheading italic</p>
+              <p className="font-['Playfair_Display'] italic text-[#c4463c] border-b border-gray-50 pb-3" style={{ fontSize: "1.1rem", fontWeight: 500 }}>Subheading italic</p>
               <p className="font-['Inter'] text-gray-600 border-b border-gray-50 pb-3" style={{ fontSize: "0.88rem", lineHeight: 1.7 }}>Body — Inter Regular · Highly readable & geometric</p>
               <p className="font-['Inter'] text-gray-400 uppercase tracking-[0.2em]" style={{ fontSize: "0.65rem" }}>Caption · Uppercase · Tracking wide</p>
             </div>
@@ -289,8 +262,8 @@ export function Artifacts() {
             </div>
             <div className="space-y-2.5">
               {[
-                { name: "Deep Teal", hex: "#0F766E", bg: "bg-teal-700", text: "text-white" },
-                { name: "Coral Red", hex: "#F43F5E", bg: "bg-rose-500", text: "text-white" },
+                { name: "Signal Coral", hex: "#C4463C", bg: "bg-[#c4463c]", text: "text-white" },
+                { name: "Rose Red", hex: "#F43F5E", bg: "bg-rose-500", text: "text-white" },
                 { name: "Soft Pink", hex: "#FCE7F3", bg: "bg-pink-100", text: "text-pink-700" },
                 { name: "Pale Gold", hex: "#FEF3C7", bg: "bg-yellow-100", text: "text-yellow-700" },
                 { name: "Charcoal", hex: "#111827", bg: "bg-gray-900", text: "text-white" },
@@ -328,7 +301,7 @@ export function Artifacts() {
               {/* Notification badge */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-teal-700 flex items-center justify-center text-white font-['Playfair_Display'] font-bold" style={{ fontSize: "0.9rem" }}>
+                  <div className="w-10 h-10 rounded-full bg-[#c4463c] flex items-center justify-center text-white font-['Playfair_Display'] font-bold" style={{ fontSize: "0.9rem" }}>
                     P
                   </div>
                   <div>
@@ -347,7 +320,7 @@ export function Artifacts() {
                   <button className="w-7 h-7 border border-gray-200 flex items-center justify-center hover:border-red-400 hover:text-red-400 transition-colors text-gray-400">
                     <Heart size={13} />
                   </button>
-                  <button className="w-7 h-7 bg-teal-700 flex items-center justify-center text-white hover:bg-teal-800 transition-colors">
+                  <button className="w-7 h-7 bg-[#c4463c] flex items-center justify-center text-white hover:bg-[#a93a31] transition-colors">
                     <Check size={13} />
                   </button>
                 </div>
@@ -364,7 +337,7 @@ export function Artifacts() {
 
             {/* Button variants */}
             <div className="flex gap-2 mt-4">
-              <button className="flex-1 py-2 bg-teal-700 text-white font-['Inter'] text-xs hover:bg-teal-800 transition-colors flex items-center justify-center gap-1.5" style={{ borderRadius: "2px" }}>
+              <button className="flex-1 py-2 bg-[#c4463c] text-white font-['Inter'] text-xs hover:bg-[#a93a31] transition-colors flex items-center justify-center gap-1.5" style={{ borderRadius: "2px" }}>
                 <Zap size={12} /> Primary
               </button>
               <button className="flex-1 py-2 border border-gray-200 text-gray-600 font-['Inter'] text-xs hover:border-gray-400 transition-colors" style={{ borderRadius: "2px", fontSize: "0.75rem" }}>
